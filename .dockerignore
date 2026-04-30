@@ -1,0 +1,10 @@
+.git
+.tmp
+monitoring
+k8s
+scripts
+plan_*.md
+README.md
+docker-compose.yml
+*.out
+
