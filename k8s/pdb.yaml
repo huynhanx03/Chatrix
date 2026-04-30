@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: chatrix
+  namespace: chatrix
+  labels:
+    app.kubernetes.io/name: chatrix
+    app.kubernetes.io/part-of: chatrix
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chatrix

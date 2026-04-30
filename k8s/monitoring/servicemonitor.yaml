@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: chatrix
+  namespace: chatrix
+  labels:
+    app.kubernetes.io/name: chatrix
+    app.kubernetes.io/part-of: chatrix
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chatrix
+  namespaceSelector:
+    matchNames:
+      - chatrix
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 5s
+      scrapeTimeout: 2s
+
