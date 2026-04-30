@@ -1,0 +1,68 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  read_timeout: 10s
+  write_timeout: 10s
+  read_header_timeout: 5s
+  idle_timeout: 60s
+  shutdown_grace: 10s
+  forward_timeout: 2s
+  metrics_enabled: true
+  default_addr_literal: "127.0.0.1"
+
+redis:
+  data:
+    addr: "127.0.0.1:6379"
+    password: ""
+    db: 0
+    dial_timeout: 3s
+    read_timeout: 2s
+    write_timeout: 2s
+    pool_size: 40
+  event:
+    addr: "127.0.0.1:6380"
+    password: ""
+    db: 0
+    dial_timeout: 3s
+    read_timeout: 2s
+    write_timeout: 2s
+    pool_size: 40
+  sharded_pubsub: false
+  pubsub_shard_count: 64
+
+leaderboard:
+  default_limit: 100
+  max_limit: 500
+  room_stripes: 8
+  broadcast_debounce: 50ms
+  periodic_snapshot_interval: 5s
+
+websocket:
+  read_limit_bytes: 4096
+  send_queue_size: 64
+  write_timeout: 3s
+  ping_interval: 25s
+  pong_wait: 10s
+  close_slow_client: true
+  allowed_origins:
+    - "*"
+  compression_mode: "disabled"
+
+cluster:
+  node_id: "node-a"
+  virtual_nodes: 256
+  dynamic: false
+  discovery_prefix: "chatrix:cluster"
+  refresh_interval: 2s
+  heartbeat_ttl: 10s
+  nodes:
+    - id: "node-a"
+      addr: "http://127.0.0.1:8000"
+    - id: "node-b"
+      addr: "http://127.0.0.1:8001"
+    - id: "node-c"
+      addr: "http://127.0.0.1:8002"
+
+logger:
+  level: "info"
+  json: false
