@@ -1,0 +1,47 @@
+groups:
+  - name: chatrix-realtime
+    rules:
+      - alert: ChatrixHighUpdateLatency
+        expr: avg_over_time(score_update_latency_avg_ms[2m]) > 250
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Chatrix update latency is high"
+          description: "Average score update latency has been above 250ms for at least 2 minutes."
+
+      - alert: ChatrixHighBroadcastLatency
+        expr: avg_over_time(broadcast_latency_avg_ms[2m]) > 300
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Chatrix broadcast latency is high"
+          description: "Average broadcast latency has been above 300ms for at least 2 minutes."
+
+      - alert: ChatrixDroppedEvents
+        expr: sum(rate(events_dropped_total[2m])) > 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Chatrix is dropping broadcast events"
+          description: "events_dropped_total is increasing faster than 1 event/sec."
+
+      - alert: ChatrixWSWriteErrors
+        expr: sum(rate(websocket_write_errors_total[2m])) > 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Chatrix websocket write errors are increasing"
+          description: "websocket_write_errors_total is increasing faster than 1 error/sec."
+
+      - alert: ChatrixPubSubInactiveUnderLoad
+        expr: sum(active_ws_connections) > 100 and sum(rate(pubsub_messages_total[2m])) == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pub/Sub appears inactive under websocket load"
+          description: "There are active websocket connections but no pubsub message flow for 2 minutes."
